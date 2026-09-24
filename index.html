@@ -144,33 +144,42 @@
     letter-spacing: 1.5px;
   }
 
-  /* ---------- receipt (izakaya) ---------- */
-  .receipt {
+  /* ---------- receipt (izakaya, POS slip) ---------- */
+  .receipt-slot {
     position: relative;
-    width: 124px;
-    padding: 12px 10px 10px;
-    background: linear-gradient(170deg, #fdfcf7, #f0ede3);
-    border: 1px solid #cfc8b6;
+    height: 324px;         /* twelve ruled lines */
+  }
+  .receipt {
+    position: absolute;
+    top: 14px; left: 62px;
+    width: 178px;
+    padding: 14px 12px 12px;
+    background: linear-gradient(175deg, #fdfdfa, #f1efe8);
+    border: 1px solid #d3cec0;
     box-shadow: 0 2px 5px rgba(0,0,0,.22);
-    transform: rotate(3deg);
-    color: #3a3a3a;
-    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    transform: rotate(-1deg);
+    color: #444;
+    font-family: "MS Gothic", "Osaka-Mono", "Yu Gothic", monospace;
+    font-size: 9.5px;
+    line-height: 12.5px;
+  }
+  .receipt .r-shop {
     text-align: center;
-    line-height: 20px;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 2px;
   }
-  .receipt.fr { float: right; margin: 6px 4px 6px 14px; }
-  .receipt .r-head {
-    font-size: 12px;
-    letter-spacing: 4px;
-    border-bottom: 1px dashed #999;
-    margin-bottom: 4px;
+  .receipt .r-center { text-align: center; }
+  .receipt .r-rule { border-top: 1px dashed #aaa; margin: 4px 0; }
+  .receipt .r-line { display: flex; justify-content: space-between; align-items: baseline; }
+  .receipt .r-total { font-size: 11px; line-height: 15px; font-weight: bold; }
+  .receipt .r-thanks { text-align: center; margin-top: 2px; }
+  /* thermal print faded past reading */
+  .receipt .worn {
+    filter: blur(1.7px);
+    opacity: .75;
   }
-  .receipt .r-line {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10.5px;
-  }
-  .receipt .r-small { font-size: 9px; color: #777; margin-top: 4px; }
 
   /* ---------- pressed leaf ---------- */
   .leaf {
@@ -1069,14 +1078,6 @@
           <p>On the way back, dark by the lake.<br>
           Cold.<br>
           <span class="tilt-r">What was I shivering from &mdash; the earthquake, the cold, something else.</span></p>
-
-          <div class="receipt fr">
-            <div class="tape"></div>
-            <div class="r-head">御会計</div>
-            <div class="r-line"><span>10/28</span><span>21:14</span></div>
-            <div class="r-line"><span>合計</span><span>&yen;2,800</span></div>
-            <div class="r-small">ありがとうございました</div>
-          </div>
           <p class="hr-hand">&#126;&#126;&#126;&#126;&#126;&#126;&#126;&#126;</p>
           <p><i>Ryokan</i> room.<br>
           Opened the notebook.<br>
@@ -1091,6 +1092,33 @@
           Want to sleep without looking them up.</p>
           <div class="gap"></div>
           <p>There are a lot of words in this world that are better left unknown.</p>
+
+          <div class="receipt-slot">
+            <div class="receipt">
+              <div class="tape"></div>
+              <div class="r-shop">居酒屋 湖灯</div>
+              <div class="r-center">島根県松江市<span class="worn">○○町0-00-0</span></div>
+              <div class="r-center">TEL <span class="worn">0000-00-0000</span></div>
+              <div class="r-center">登録番号 T<span class="worn">0000000000000</span></div>
+              <div class="r-rule"></div>
+              <div class="r-line"><span>2025年10月28日(火)</span><span>21:14</span></div>
+              <div class="r-line"><span>カウンター</span><span>No.0412</span></div>
+              <div class="r-rule"></div>
+              <div class="r-line"><span>お通し</span><span>&yen;300</span></div>
+              <div class="r-line"><span>生ビール&emsp;3点</span><span>&yen;1,650</span></div>
+              <div class="r-line"><span>焼魚</span><span>&yen;700</span></div>
+              <div class="r-line"><span>煮物</span><span>&yen;500</span></div>
+              <div class="r-line"><span>和え物</span><span>&yen;400</span></div>
+              <div class="r-line"><span>小鉢(サービス) 2点</span><span>&yen;0</span></div>
+              <div class="r-rule"></div>
+              <div class="r-line r-total"><span>合計</span><span>&yen;3,550</span></div>
+              <div class="r-line"><span>(内消費税等 10%</span><span>&yen;322)</span></div>
+              <div class="r-line"><span>お預り</span><span>&yen;5,000</span></div>
+              <div class="r-line"><span>お釣り</span><span>&yen;1,450</span></div>
+              <div class="r-rule"></div>
+              <div class="r-thanks">毎度ありがとうございます</div>
+            </div>
+          </div>
       </section>
 
       <section class="day" data-day="10">
