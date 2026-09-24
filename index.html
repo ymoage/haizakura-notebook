@@ -242,6 +242,7 @@
   }
   .book { visibility: hidden; }
   .book.ready { visibility: visible; }
+  .book.settled { transition: transform .8s cubic-bezier(.36,.1,.22,1); }
 
   /* ---------- ticket ---------- */
   .ticket {
@@ -1637,6 +1638,7 @@
       });
       edges.style.opacity = (current >= total) ? 0 : 1;
       if (current > 0) hint.classList.add('hidden');
+      fit();
     }
 
     var TURN_MS = 1100;                   // .sheet transition (1.05s) plus a little
@@ -1651,12 +1653,32 @@
       render();
     }
 
-    function next() { if (current < total) { current++; turn(sheets[current - 1]); } }
-    function prev() { if (current > 0) { current--; turn(sheets[current]); } }
+    // Portrait screens are too narrow for a readable spread, so they show
+    // one page at a time: left page, right page, then turn.
+    var side = 'right';                   // page of the spread shown in portrait
 
+    function portrait() { return window.innerHeight > window.innerWidth; }
+
+    function next() {
+      if (current >= total) return;
+      if (portrait() && current > 0 && side === 'left') { side = 'right'; fit(); return; }
+      current++;
+      side = 'left';
+      turn(sheets[current - 1]);
+    }
+
+    function prev() {
+      if (portrait() && current > 0 && side === 'right') { side = 'left'; fit(); return; }
+      if (current === 0) return;
+      current--;
+      side = 'right';
+      turn(sheets[current]);
+    }
+
+    // Taps are handled here; touchend only handles swipes, since a tap
+    // also produces this click.
     book.addEventListener('click', function (e) {
-      var r = book.getBoundingClientRect();
-      (e.clientX - r.left > r.width / 2) ? next() : prev();
+      (e.clientX > window.innerWidth / 2) ? next() : prev();
     });
 
     document.addEventListener('keydown', function (e) {
@@ -1673,25 +1695,30 @@
       var dx = e.changedTouches[0].clientX - touchX;
       if (dx < -40) next();
       else if (dx > 40) prev();
-      else {
-        var r = book.getBoundingClientRect();
-        (e.changedTouches[0].clientX - r.left > r.width / 2) ? next() : prev();
-      }
       touchX = null;
     }, { passive: true });
 
     function fit() {
       var pad = 30;
-      var s = Math.min(
-        (window.innerWidth - pad) / 760,
-        (window.innerHeight - pad) / 540,
-        1.25
-      );
-      book.style.transform = 'scale(' + s + ')';
+      var s, x = 0;
+      if (portrait()) {
+        s = Math.min((window.innerWidth - 16) / 380, (window.innerHeight - pad) / 540, 1.25);
+        var showRight = current === 0 || (side === 'right' && current < total);
+        x = (showRight ? -190 : 190) * s;
+        hint.textContent = 'tap the cover to open — swipe to turn pages';
+      } else {
+        s = Math.min((window.innerWidth - pad) / 760, (window.innerHeight - pad) / 540, 1.25);
+        hint.textContent = 'click the cover to open — ← → keys work too';
+      }
+      book.style.transform = 'translateX(' + x + 'px) scale(' + s + ')';
     }
     window.addEventListener('resize', fit);
     fit();
     render();
+    // Animate panning between pages only from here on: flush the first
+    // layout so the initial fit does not animate.
+    book.getBoundingClientRect();
+    book.classList.add('settled');
   }
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
