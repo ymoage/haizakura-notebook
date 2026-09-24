@@ -1595,16 +1595,31 @@
 
     function render() {
       sheets.forEach(function (s, i) {
-        s.classList.toggle('flipped', i < current);
-        // flipped sheets stack left (rising z), unflipped stack right (falling z)
-        s.style.zIndex = (i < current) ? (100 + i) : (100 + total - i);
+        var flipped = i < current;
+        s.classList.toggle('flipped', flipped);
+        // flipped sheets stack left (rising z), unflipped stack right (falling z).
+        // A sheet in mid-turn stays above both stacks until it lands.
+        var z = flipped ? (100 + i) : (100 + total - i);
+        s.style.zIndex = s.classList.contains('turning') ? z + 1000 : z;
       });
       edges.style.opacity = (current >= total) ? 0 : 1;
       if (current > 0) hint.classList.add('hidden');
     }
 
-    function next() { if (current < total) { current++; render(); } }
-    function prev() { if (current > 0) { current--; render(); } }
+    var TURN_MS = 1100;                   // .sheet transition (1.05s) plus a little
+
+    function turn(sheet) {
+      sheet.classList.add('turning');
+      clearTimeout(sheet.landTimer);
+      sheet.landTimer = setTimeout(function () {
+        sheet.classList.remove('turning');
+        render();
+      }, TURN_MS);
+      render();
+    }
+
+    function next() { if (current < total) { current++; turn(sheets[current - 1]); } }
+    function prev() { if (current > 0) { current--; turn(sheets[current]); } }
 
     book.addEventListener('click', function (e) {
       var r = book.getBoundingClientRect();
