@@ -226,7 +226,7 @@
 
   .ticket-slot {
     position: relative;
-    height: 108px;         /* four ruled lines */
+    height: 135px;         /* five ruled lines */
   }
   .ticket-slot .ticket { top: 16px; }
 
@@ -267,6 +267,38 @@
   }
   .ticket .t-line { font-size: 9.5px; letter-spacing: .5px; }
   .ticket { line-height: 20px; }
+  /* Japanese railway tickets: pale patterned stock, printed in Japanese */
+  .ticket.jp {
+    width: 196px;
+    padding: 7px 10px 8px;
+    border-color: #a9bdb8;
+    background:
+      repeating-linear-gradient(45deg, rgba(70,130,140,.07) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, #eaf3f0, #dcebe6);
+    font-family: "MS Gothic", "Osaka-Mono", "Yu Gothic", monospace;
+    color: #2e2e2e;
+    line-height: 15px;
+  }
+  .ticket.jp.private {           /* non-JR line: warmer stock */
+    border-color: #c4b39c;
+    background:
+      repeating-linear-gradient(45deg, rgba(150,100,60,.07) 0 2px, transparent 2px 5px),
+      linear-gradient(160deg, #f6efe4, #ede2d2);
+  }
+  .ticket.jp .tj-kind {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #1d5a66;
+  }
+  .ticket.jp.private .tj-kind { color: #7a4a22; }
+  .ticket.jp .tj-route {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 1px;
+  }
+  .ticket.jp .tj-line { font-size: 9.5px; }
+  .ticket.jp .tj-price { text-align: right; font-size: 10.5px; }
+
   .tape {
     position: absolute;
     top: -9px; left: 50%;
@@ -438,11 +470,13 @@
           Two pillows <span class="tilt-r">for some reason.</span></p>
 
           <div class="ticket-slot">
-          <div class="ticket" style="left: 88px;">
+          <div class="ticket jp private" style="left: 70px;">
             <div class="tape"></div>
-            <div class="t-head">SKYLINER</div>
-            <div class="t-line">NARITA AIRPORT &rarr; UENO</div>
-            <div class="t-line">CAR 5&emsp;SEAT 9A&emsp;&yen;2,580</div>
+            <div class="tj-kind">乗車券・スカイライナー券</div>
+            <div class="tj-route">成田空港 &rarr; 京成上野</div>
+            <div class="tj-line">10月20日(20:00発)&ensp;スカイライナー</div>
+            <div class="tj-line">5号車 9A席</div>
+            <div class="tj-price">&yen;2,580</div>
           </div>
           </div>
 
@@ -718,11 +752,13 @@
           Eating it while Tokyo receded.</p>
 
           <div class="ticket-slot">
-          <div class="ticket" style="left: 70px; transform: rotate(3deg);">
+          <div class="ticket jp" style="left: 60px; transform: rotate(3deg);">
             <div class="tape"></div>
-            <div class="t-head">SUNRISE IZUMO</div>
-            <div class="t-line">TOKYO &rarr; MATSUE</div>
-            <div class="t-line">CAR 4&emsp;SINGLE 12&emsp;21:50</div>
+            <div class="tj-kind">寝台券</div>
+            <div class="tj-route">東京 &rarr; 松江</div>
+            <div class="tj-line">10月24日(21:50発)&ensp;サンライズ出雲</div>
+            <div class="tj-line">4号車 12番&ensp;B寝台シングル</div>
+            <div class="tj-price">&yen;7,700</div>
           </div>
           </div>
 
@@ -1154,6 +1190,17 @@
           Kyoto Station, the sense of yet another world starting.<br>
           People. Buildings. Ads.<br>
           <span class="tilt-r">The silence of Matsue going on, but only inside me.</span></p>
+
+          <div class="ticket-slot">
+          <div class="ticket jp" style="left: 56px; transform: rotate(-3deg);">
+            <div class="tape"></div>
+            <div class="tj-kind">特急券・指定席券</div>
+            <div class="tj-route">松江 &rarr; 岡山</div>
+            <div class="tj-line">10月29日(9:46発)&ensp;やくも</div>
+            <div class="tj-line">3号車 7番C席</div>
+            <div class="tj-price">&yen;2,950</div>
+          </div>
+          </div>
       </section>
 
       <section class="day" data-day="11">
@@ -1167,15 +1214,6 @@
           Big enough for one person to stay.<br>
           Feels like someone lived here, lives here.<br>
           Tea-cup stains on the wall, the corridor tilted a little.</p>
-
-          <div class="ticket-slot">
-          <div class="ticket" style="left: 60px; transform: rotate(-3deg);">
-            <div class="tape"></div>
-            <div class="t-head">LTD. EXP. YAKUMO</div>
-            <div class="t-line">MATSUE &rarr; OKAYAMA</div>
-            <div class="t-line">CAR 3&emsp;SEAT 7C&emsp;09:46</div>
-          </div>
-          </div>
 
           <p class="hr-hand">&#126;&#126;&#126;&#126;&#126;&#126;&#126;&#126;</p>
           <p>Morning, neighborhood bakery.<br>
